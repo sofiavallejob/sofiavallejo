@@ -123,10 +123,11 @@
     <h2>The idea</h2>
     <p>When an earthquake happens, a seismometer far away first records the P wave, then the S wave, then the surface waves. After that comes the coda: energy that has scattered around the crust and arrives from everywhere, dying away slowly, high frequencies first.</p>
     <p>That last part behaves a lot like the tail of a room reverb. Lots of reflections, no clear direction, a smooth decay where the highs go before the lows. So the question was simple: what if the tail of your reverb was a real earthquake?</p>
-    <p>It started from looking at "reverb from data" ideas, the kind of thing where a reverb is built from star fields or weather. Most of them map the data onto a reverb somehow. I wanted the one where the data already <i>is</i> a decay, so the mapping could stay as honest as possible. Seismic coda is that.</p>
+    <p>I noticed this while working with seismic data for sonification (a project I hope you'll get to see soon). Listening to recording after recording, the end of each one kept sounding like a reverb tail. Most "reverb from data" ideas map some data onto a reverb; here the data already <i>is</i> a decay, so the mapping can stay as honest as possible.</p>
 
-    <h2>From prototype to plugin</h2>
-    <p>The first version was an HTML page. That was the fastest way to try mappings: load a trace, change a formula, listen. Then came a Pure Data version, and then a proper JUCE plugin (VST3, AU and Standalone, built with CMake). Somewhere along the way the name changed from "Coda Reverb" to "Aftershock".</p>
+    <h2>From a Pd patch to a plugin</h2>
+    <p>The first version was a Pure Data patch (and a small plugin), just to try it out. Then, like many side projects, I forgot about it.</p>
+    <p>A few weeks ago at the Audio Developer Conference I saw Adrian Lam's presentation, and it gave me the push to pick it back up and finish it properly: a real JUCE plugin (VST3, AU and Standalone, built with CMake), meaningful data, and a proper release. Somewhere along the way the name changed from "Coda Reverb" to "Aftershock".</p>
     <p>The Pd version taught me most of what the plugin had to get right:</p>
     <ul>
       <li><b>The wet path was silent at first.</b> Resizing the array that <code>conv~</code> reads made it abort. The fix was two buffers: render into one, swap when it's done.</li>
@@ -263,7 +264,9 @@
       <li><b>The listening test.</b> It decides whether "setting" stays a feature or becomes just a label.</li>
       <li><b>More earthquakes.</b> Especially near and regional recordings of great earthquakes, which mostly clip, and more volcanic and deep events so those groups aren't two or three recordings.</li>
       <li><b>Other mappings.</b> Log onto log is one defensible choice; I want to keep the others open and test them the same way.</li>
+      <li><b>More effects shaped by data.</b> Aftershock is the first of a few. One of the next ones is driven by terrain. Hopefully they'll be ready within the next month.</li>
     </ul>
+    <p>I built all of this on my own and I'm still fairly new to C++, so if something breaks or sounds off, please tell me or <a href="https://github.com/sofiavallejob/aftershock/issues">open an issue</a>. Feedback is very welcome.</p>
 
     <h2>Credits and licence</h2>
     <p>Waveforms from the FDSN data centres EarthScope (formerly IRIS DMC), ORFEUS and GEOFON; each station's network has its own citation and DOI at <a href="https://www.fdsn.org/networks/">fdsn.org/networks</a>. Earthquake origins from the USGS ComCat catalogue, travel times from iasp91 via ObsPy TauP, coastlines from Natural Earth. Built with JUCE; the pixel font is Pixelify Sans. The dry example sounds are from Freesound, by sample_me, sound_bar_kk, tboneaudio, masterg180, johnzealeymusic, thescarlettwitch89, plagasul, timkahn, saltbearer, sirbagel and frankyfire (see <a href="https://github.com/sofiavallejob/aftershock/blob/main/examples/CREDITS.md">CREDITS.md</a>).</p>
